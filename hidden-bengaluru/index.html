@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Bengaluru — Discover the city's lesser-known places</title>
+<meta name="description" content="Hidden cafés, date spots, nature escapes and unique experiences in Bengaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="#home" class="logo">Hidden <em>Bengaluru</em></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="links" id="links">
+    <a href="#home">Home</a><a href="#explore">Explore</a><a href="#categories">Categories</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#explore" class="btn btn-gold">Discover Places</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <p class="pin">● Bengaluru, Karnataka</p>
+    <h1>Find Your City's Hidden Side.</h1>
+    <p class="sub">Discover the places, people and experiences worth exploring in Bengaluru.</p>
+    <a href="#explore" class="btn btn-gold">Explore Now</a>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>Not Just Places. Little Discoveries.</h2>
+  <p>Bengaluru is more than its malls and main roads. It lives in courtyard cafés, lakeside evenings, old lanes and early-morning trails. We look for the corners locals whisper about, so you can spend a weekend seeing the city differently.</p>
+</section>
+
+<section class="wrap" id="categories">
+  <h2 class="sec-title">Explore Categories</h2>
+  <div class="cat-grid" id="catGrid"></div>
+</section>
+
+<section class="wrap" id="explore">
+  <h2 class="sec-title">Featured Discoveries</h2>
+  <p class="notice">Listings marked <b>Demo</b> are sample content. Addresses, hours and prices are not verified.</p>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search places, areas, categories" aria-label="Search places">
+    <select id="fCat" aria-label="Filter by category"></select>
+    <select id="fLoc" aria-label="Filter by location"></select>
+    <select id="fSort" aria-label="Sort listings">
+      <option value="featured">Featured first</option><option value="az">Name A–Z</option>
+      <option value="low">Budget: low to high</option><option value="high">Budget: high to low</option>
+    </select>
+    <button class="chip" id="favOnly" aria-pressed="false">♥ Saved only</button>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h3>No places match your search</h3>
+    <p>Try a different name, or clear the filters to see everything.</p>
+    <button class="btn btn-green" id="clear">Clear filters</button>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap narrow">
+    <h2 class="sec-title">About Hidden Bengaluru</h2>
+    <p>Hidden Bengaluru is a local discovery platform for the city's lesser-known cafés, date spots, nature escapes and experiences. We are building a trusted guide, so only places we have checked will ever be marked verified. Business owners can <a href="#contact">get in touch</a> about being featured.</p>
+  </div>
+</section>
+
+<section class="news">
+  <h2>Get new discoveries in your inbox</h2>
+  <form id="newsForm" novalidate>
+    <input type="email" id="newsEmail" placeholder="you@example.com" aria-label="Email address" required>
+    <button class="btn btn-gold" type="submit">Subscribe</button>
+  </form>
+  <p class="msg" id="newsMsg" role="status"></p>
+</section>
+
+<section class="wrap narrow" id="contact">
+  <h2 class="sec-title">Contact</h2>
+  <form id="contactForm" class="contact" novalidate>
+    <label>Name<input id="cName" required></label>
+    <label>Email<input id="cEmail" type="email" required></label>
+    <label>Message<textarea id="cMsg" rows="4" required></textarea></label>
+    <button class="btn btn-green" type="submit">Send message</button>
+    <p class="msg" id="cStatus" role="status"></p>
+  </form>
+</section>
+
+<footer>
+  <div class="foot">
+    <a href="#home" class="logo">Hidden <em>Bengaluru</em></a>
+    <div><a href="#about">About</a><a href="#contact">Contact</a><button data-doc="privacy">Privacy Policy</button><button data-doc="terms">Terms</button><a href="admin.html">Admin</a></div>
+    <div id="social"></div>
+  </div>
+  <p class="copy">© <span id="yr"></span> Hidden Bengaluru</p>
+</footer>
+
+<dialog id="detail" class="modal"></dialog>
+<dialog id="doc" class="modal small"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
